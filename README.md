@@ -10,7 +10,7 @@ Runnable reference implementations and Answer Set Programming (`clingo`) encodin
 | File | Related Chapters (WikiDocs) | Description |
 | :--- | :--- | :--- |
 | [`af_solver.py`](https://github.com/cigllab/computational-argumentation-code/blob/main/af_solver.py) | [Ch. 13](https://wikidocs.net/519987) | Pure Python 3 standard-library Dung Abstract Argumentation (`AF`) solver (exhaustive and backtracking search, `DC`/`DS` acceptance) |
-| [`af_encoding.lp`](https://github.com/cigllab/computational-argumentation-code/blob/main/af_encoding.lp) | [Ch. 14](https://wikidocs.net/519988) | `clingo` ASP encoding of Dung `AF` semantics (grounded, complete, preferred, stable) with test instances |
+| [`af_encoding.lp`](https://github.com/cigllab/computational-argumentation-code/blob/main/af_encoding.lp) | [Ch. 14](https://wikidocs.net/519988) | `clingo` ASP encoding of Dung `AF` semantics (complete, preferred, stable) with test instances |
 | [`aba_aspic_examples.lp`](https://github.com/cigllab/computational-argumentation-code/blob/main/aba_aspic_examples.lp) | [Ch. 6](https://wikidocs.net/519970), [Ch. 9](https://wikidocs.net/519975), [Ch. 10](https://wikidocs.net/519976) | Minimal `ABA` and `ASPIC+` encodings based on library-loan and administrative-permit examples |
 
 ## Quick Start
@@ -24,11 +24,11 @@ python3 af_solver.py
 ### `clingo` ASP Encodings
 
 ```bash
-# Stable extensions
+# Complete extensions (default)
 clingo 0 af_encoding.lp
 
-# Complete extensions
-clingo 0 af_encoding.lp -c sem=complete
+# Stable extensions
+clingo 0 af_encoding.lp -c sem=stable
 
 # Preferred extensions (subset-maximal complete)
 clingo 0 af_encoding.lp -c sem=preferred --enum-mode=domRec --heuristic=Domain

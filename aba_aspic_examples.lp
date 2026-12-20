@@ -1,5 +1,5 @@
 % ============================================================
-% 《밑바닥부터 이해하는 계산 논증》 한국어판 v2 — 6장/9장/10장 동반 파일
+% 《밑바닥부터 이해하는 계산 논증》 6장/9장/10장 동반 파일
 % ABA / ASPIC+ 미니 예제 clingo(ASP) 인코딩
 %   사례 1: 도서관 대출 규정 (6장)
 %   사례 2: 노점상 영업 허가 및 식중독 유발 규정 (6장 응용)
@@ -68,6 +68,9 @@ general_rule(require_waiting_period).
 % 철회 가능 규칙: 대기기간 요구는 긴급 허가 사유가 없을 때만 유지
 defeated_rule(require_waiting_period) :- case_flag(emergency_permit).
 effective_rule(R) :- general_rule(R), not defeated_rule(R).
+
+#defined lost_report/1.
+#defined complaint_3plus/1.
 
 % 출력 지정
 #show can_borrow/1.
